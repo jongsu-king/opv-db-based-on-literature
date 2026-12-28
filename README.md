@@ -1,4 +1,4 @@
-# OPV-DB Scientific Data Release Package
+# OPV-DB single-table edition
 
 **English** · [한국어](README.ko.md)
 
@@ -6,9 +6,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/jongsu-king/opv-db-based-on-literature)](https://github.com/jongsu-king/opv-db-based-on-literature/releases/latest)
 
-A database of organic photovoltaic (OPV) devices mined from the literature: donor and acceptor, open-circuit voltage, short-circuit current, fill factor, power conversion efficiency and, where reported, the layer stack and processing conditions. It holds 38,849 single-junction device records from 7,873 DOIs in one CSV table, with two stricter subsets marked for modelling.
-
-This package is the publication-facing OPV-DB release intended for Scientific Data review and Zenodo deposition. It is deliberately smaller than the internal working release directory.
+This edition puts all 38,849 organic photovoltaic device records from Jiangjie Qiu’s [OPV-DB v1.0.0](https://doi.org/10.5281/zenodo.20841543) into one CSV covering 7,873 DOIs. Two flags let users select the original performance and molecular benchmarks. **This edition adds no device records.**
 
 ![Density map of short-circuit current density against open-circuit voltage with dashed lines of constant efficiency. The densest cells lie near 0.85 V and 26 mA per square centimetre.](docs/images/voc_jsc.png)
 
@@ -18,14 +16,14 @@ This package is the publication-facing OPV-DB release intended for Scientific Da
 
 ## Relationship to the original OPV-DB
 
-This release is a **derivative work**. It builds on the original OPV-DB by Qiu, Jiangjie (Zenodo, https://doi.org/10.5281/zenodo.20841543, CC BY 4.0) and extends it by merging in an independently literature-mined device-record collection, so the record counts and coverage here differ from the original release. As required by CC BY 4.0, the original is credited above and the changes are stated here.
+Version 1.1.0 is a derivative of Qiu’s OPV-DB v1.0.0 (CC BY 4.0). The first 37 columns of `data/opv_devices.csv` preserve every value and the row order of the original `opv_devices_full.csv`. Two additional columns encode membership in the original subsets.
 
-Changes relative to the original OPV-DB:
+- Filtering on `in_strict_performance_benchmark == true` reproduces all 31,360 rows of the original strict performance benchmark in order.
+- Filtering on `in_strict_molecular_benchmark == true` reproduces all 21,720 rows of the original strict molecular benchmark in order.
 
-- Merged an independently literature-mined OPV device-record collection into the device table.
-- Consolidated the three previously separate device tiers into a single `data/opv_devices.csv` carrying `in_strict_performance_benchmark` and `in_strict_molecular_benchmark` tier columns (see below).
+**Correction (2026-12-28).** The documentation in the archived v1.1.0 files incorrectly described an independent collection as part of this release. The device records and coverage are identical to Qiu’s original release. This correction leaves the data files unchanged.
 
-Cite both this release and the original OPV-DB when using these data. See `CITATION.cff` for this release and `THIRD_PARTY_ATTRIBUTION.md` for other external resources used during construction.
+Please cite both this edition and Qiu’s original dataset. See [THIRD_PARTY_ATTRIBUTION.md](THIRD_PARTY_ATTRIBUTION.md) for details.
 
 ## Download
 
@@ -36,7 +34,7 @@ The [latest release](https://github.com/jongsu-king/opv-db-based-on-literature/r
 | `opv-db-<version>-csv.zip` | 3.6 MB | This package: `data/`, `validation/`, `metadata/` (with the frozen checksums), README, data dictionary, licence and citation files |
 | `opv-db-<version>-sqlite.zip` | 4.9 MB | The same tables in one SQLite database (`opv_devices`, `materials_reference`, the validation tables and `release_info`), with the documentation |
 
-The tables inside both archives are byte-identical to the files of the release tag and match `metadata/SHA256SUMS.txt`.
+The data and validation files in the CSV archive match the release tag byte for byte. The SQLite archive provides the same tables in database form.
 
 **Staying up to date.** [`scripts/update_opv_db.py`](scripts/update_opv_db.py) (Python standard library only, so you can copy it into your project) downloads the newest release, checks it against `SHA256SUMS.txt`, and replaces your local copy, recording the version in `VERSION`:
 
@@ -70,7 +68,7 @@ python docs/make_figures.py
 
 ## Included data files
 
-- `data/opv_devices.csv`: single consolidated device table. It contains the publication-facing single-junction OPV device-record archive after excluding physically non-single-cell records and nonstandard module, tandem/subcell, silicon-hybrid, perovskite/lead-halide hybrid, theoretical/computational/device-simulation, photodiode, Schottky, and Voc >2.0 V and PCE-recomputation error >50% rows. The two recommended modelling benchmarks are marked in-place by the boolean columns `in_strict_performance_benchmark` and `in_strict_molecular_benchmark` rather than shipped as separate files.
+- `data/opv_devices.csv` contains donor and acceptor labels, open-circuit voltage, short-circuit current density, fill factor, power conversion efficiency (PCE) and, where reported, the layer stack and processing conditions. The two flags preserve the original benchmark assignments.
 - `data/materials_reference.csv`: 4,548 supporting material labels with SMILES, aliases, classes, and available HOMO and LUMO annotations.
 
 ### Selecting a tier
@@ -79,7 +77,7 @@ The three published layers are nested subsets of the same records (molecular ⊂
 
 | Layer | Filter | Records | What it requires |
 |---|---|---:|---|
-| Full archive | no filter | 38,849 | the exclusions listed above |
+| Full archive | no filter | 38,849 | all rows of the original full archive |
 | Strict performance benchmark | `in_strict_performance_benchmark == true` | 31,360 | DOI, donor and acceptor labels, all four metrics, physical-range checks, no exact duplicates, and PCE within 2% of `voc * jsc * ff / 100` |
 | Strict molecular benchmark | `in_strict_molecular_benchmark == true` | 21,720 | the above, and both donor and acceptor SMILES |
 
@@ -179,11 +177,11 @@ In `opv_quality_tier_summary.csv`, `all_four_metrics_records` is the raw count o
 - **The strict tiers check consistency, not truth.** They test that the four metrics agree with each other and lie in physical ranges. A value copied wrongly from a paper can still pass. The highest PBDB-T:ITIC records, for example, report a PCE of 21.8% at a Voc of 1.54 V, while the mean for that pair is 9.0%. Check extreme values against the cited paper.
 - **Records are not independent.** One paper often contributes many devices, so split training and test sets by DOI.
 - **Processing conditions are sparse**, as the coverage figure shows.
-- **Row-level third-party provenance is not given.** See [`THIRD_PARTY_ATTRIBUTION.md`](THIRD_PARTY_ATTRIBUTION.md).
+- All device rows come from Qiu’s release. It does not identify which external resources contributed to each row during its construction. See [THIRD_PARTY_ATTRIBUTION.md](THIRD_PARTY_ATTRIBUTION.md).
 
 ## Code availability
 
-Custom code used for manuscript figure generation and release checks should be archived separately through the manuscript Code Availability statement. This data deposition package intentionally contains only data, validation summaries, metadata, attribution, and checksums. The repository also holds the script that draws the README figures and the scripts that build and update the downloads.
+The repository includes scripts to draw the README figures and to build and update the downloads.
 
 See `metadata/release_manifest.json` and `metadata/SHA256SUMS.txt` for the exact file list and checksums of the data release. Documentation edited after the release, such as this README, no longer matches its frozen checksum; the data files do.
 

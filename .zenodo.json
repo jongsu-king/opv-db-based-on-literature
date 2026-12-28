@@ -1,8 +1,8 @@
 {
   "upload_type": "dataset",
-  "title": "OPV-DB (extended): a literature-mined organic photovoltaic device performance database",
+  "title": "OPV-DB single-table edition with strict performance and molecular benchmark flags",
   "version": "1.1.0",
-  "description": "<p>An extended OPV-DB release derived from the original OPV-DB by Qiu, J. and merged with an independently literature-mined organic photovoltaic device-record collection. Contains a consolidated single-junction device table with strict performance and strict molecular benchmark tier columns, a material-reference table, and validation summaries.</p><p>This release is a derivative of the original OPV-DB (https://doi.org/10.5281/zenodo.20841543, CC BY 4.0); please cite that work as well.</p>",
+  "description": "<p>This single-table edition presents all 38,849 organic photovoltaic device records from Jiangjie Qiu’s <a href=\"https://doi.org/10.5281/zenodo.20841543\">OPV-DB v1.0.0</a> (CC BY 4.0). It preserves all 37 original columns and the original row order. Two additional columns mark membership in Qiu’s strict performance benchmark (31,360 records) and strict molecular benchmark (21,720 records). No additional device records are included.</p><p>The package also includes the original material reference table and validation summaries. Please cite both this edition and Qiu’s original dataset.</p>",
   "creators": [
     {
       "name": "Lim, Jongsu",

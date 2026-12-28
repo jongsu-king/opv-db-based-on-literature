@@ -1,27 +1,28 @@
 # Third-Party Attribution
 
-The OPV-DB publication-facing release is a literature-mined secondary
-compilation. During internal construction, the workflow also used and compared
-against external OPV data resources and modelling datasets. The public CSV
-exports intentionally omit unstable internal source labels, so the files should
-not be interpreted as providing row-level third-party provenance.
+## Source of all device records
 
-## Upstream Work This Release Derives From
+Qiu, Jiangjie (2026). *OPV-DB: a literature-mined organic photovoltaic device
+performance database* (v1.0.0) [Data set]. Zenodo.
+https://doi.org/10.5281/zenodo.20841543
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Qiu, J. *OPV-DB: a literature-mined organic photovoltaic device performance
-database* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20841543
-Licensed CC BY 4.0.
+Version 1.1.0 preserves the 38,849 rows and 37 columns of Qiu’s
+`opv_devices_full.csv` in their original order. It adds two boolean columns
+to `data/opv_devices.csv` that reproduce Qiu’s strict performance and
+strict molecular subsets. No other device records were added.
 
-This release is a derivative of that database, extended with an independently
-literature-mined device-record collection. See the "Relationship to the
-original OPV-DB" section of `README.md` for the list of changes.
+The material reference table and the three validation CSV files are unchanged
+from v1.0.0. The rules file describes how to select each tier from one table.
+The original release does not identify the external datasets used to construct
+each individual record.
 
-## Related OPV Data Resource
+Please cite this edition and Qiu’s original OPV-DB together.
+
+## Related dataset cited by Qiu
 
 Li, Y.-F. *Training dataset for predicting PCE of organic solar cells* [Data
 set]. Zenodo (2025). https://doi.org/10.5281/zenodo.16784519
 
-Users should cite the OPV-DB release for this deposited package. When directly
-combining OPV-DB with the Li 2025 Zenodo dataset or other external curated
-resources, cite those resources separately according to their own licenses and
-metadata.
+This reference comes from Qiu’s attribution file. This edition adds no rows
+from Li’s dataset. If you use it directly, please cite it separately.

@@ -1,4 +1,4 @@
-# OPV-DB Scientific Data 릴리스 묶음
+# OPV-DB 단일 표 버전
 
 [English](README.md) · **한국어**
 
@@ -6,9 +6,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/jongsu-king/opv-db-based-on-literature)](https://github.com/jongsu-king/opv-db-based-on-literature/releases/latest)
 
-문헌에서 모은 유기 태양전지(OPV) 소자 데이터베이스입니다. 도너와 억셉터, 개방 전압, 단락 전류, 충전율, 광전 변환 효율(PCE)을 담았고, 논문에 나와 있으면 층 구조와 공정 조건도 넣었습니다. 논문 DOI 7,873개에서 얻은 단일 접합 소자 기록 38,849건이 CSV 표 하나에 들어 있으며, 모델링에 쓰도록 더 엄격하게 고른 부분집합 두 개를 표시해 두었습니다.
-
-이 묶음은 Scientific Data 심사와 Zenodo 등록을 위한 공개용 OPV-DB 릴리스입니다. 내부 작업용 폴더보다 일부러 작게 만들었습니다.
+이 버전은 Jiangjie Qiu의 [OPV-DB v1.0.0](https://doi.org/10.5281/zenodo.20841543)에 수록된 유기 태양전지 소자 기록 38,849건(DOI 7,873개)을 CSV 표 하나에 담았습니다. 구분 열 두 개로 원본의 성능·분자 벤치마크를 선택할 수 있습니다. **별도로 수집한 소자 기록은 추가하지 않았습니다.**
 
 ![개방 전압에 대한 단락 전류 밀도의 밀도 그림. 점선은 효율이 같은 곳을 잇는다. 0.85 V, 26 mA/cm² 부근에 기록이 가장 많다.](docs/images/voc_jsc.png)
 
@@ -18,14 +16,14 @@
 
 ## 원본 OPV-DB와의 관계
 
-이 릴리스는 원본 OPV-DB의 **2차 저작물** (derivative work)입니다. Qiu, Jiangjie의 OPV-DB(Zenodo, https://doi.org/10.5281/zenodo.20841543, CC BY 4.0)를 바탕으로, 문헌에서 따로 모은 소자 기록을 합쳐 넓혔습니다. 그래서 기록 수와 범위가 원본과 다릅니다. CC BY 4.0이 요구하는 대로 원본을 위에 밝히고 바꾼 점을 여기에 적습니다.
+v1.1.0은 Qiu의 OPV-DB v1.0.0(CC BY 4.0)을 재구성한 파생본입니다. `data/opv_devices.csv`에는 원본 `opv_devices_full.csv`의 37개 열과 38,849행이 값과 순서 그대로 들어 있습니다. 여기에 원본의 두 부분집합에 속하는지를 나타내는 열을 추가했습니다.
 
-원본 OPV-DB에서 바꾼 점:
+- `in_strict_performance_benchmark`가 `true`인 31,360행은 원본의 엄격 성능 벤치마크와 일치합니다.
+- `in_strict_molecular_benchmark`가 `true`인 21,720행은 원본의 엄격 분자 벤치마크와 일치합니다.
 
-- 문헌에서 독립적으로 모은 OPV 소자 기록을 소자 표에 합쳤습니다.
-- 셋으로 나뉘어 있던 소자 등급을 `data/opv_devices.csv` 하나로 모으고, `in_strict_performance_benchmark`와 `in_strict_molecular_benchmark` 열로 등급을 표시했습니다(아래 참고).
+**출처 정정(2026-12-28)**  기존 v1.1.0 압축 파일 안의 문서는 별도 수집분을 합쳐 수록 범위가 늘었다고 잘못 설명했습니다. 소자 기록과 수록 범위는 원본과 같습니다. 이번 정정으로 데이터 파일은 바뀌지 않았습니다.
 
-이 데이터를 쓸 때는 이 릴리스와 원본 OPV-DB를 함께 인용해 주세요. 이 릴리스의 인용 정보는 `CITATION.cff`에, 만드는 과정에서 쓴 다른 외부 자료는 `THIRD_PARTY_ATTRIBUTION.md`에 있습니다.
+이 버전과 Qiu의 원본을 함께 인용해 주세요. 자세한 출처는 [THIRD_PARTY_ATTRIBUTION.md](THIRD_PARTY_ATTRIBUTION.md)에 있습니다.
 
 ## 내려받기
 
@@ -36,7 +34,7 @@
 | `opv-db-<version>-csv.zip` | 3.6 MB | 이 묶음 그대로: `data/`, `validation/`, `metadata/`(고정한 체크섬 포함), README, 데이터 사전, 라이선스와 인용 파일 |
 | `opv-db-<version>-sqlite.zip` | 4.9 MB | 같은 표를 SQLite 데이터베이스 하나에 담은 것(`opv_devices`, `materials_reference`, 검증 표, `release_info`)과 문서 |
 
-두 압축 파일 안의 표는 릴리스 태그의 파일과 바이트까지 같고 `metadata/SHA256SUMS.txt`와 일치합니다.
+CSV 묶음의 데이터와 검증 파일은 릴리스 태그의 파일과 바이트 단위로 일치합니다. SQLite 묶음은 같은 표를 데이터베이스 형식으로 제공합니다.
 
 **최신으로 유지하기.** [`scripts/update_opv_db.py`](scripts/update_opv_db.py)는 파이썬 표준 라이브러리만 쓰므로 자기 프로젝트에 복사해 쓸 수 있습니다. 새 릴리스를 내려받아 `SHA256SUMS.txt`와 대조한 뒤 로컬 사본을 바꾸고, 버전을 `VERSION`에 적습니다.
 
@@ -70,7 +68,7 @@ python docs/make_figures.py
 
 ## 들어 있는 데이터 파일
 
-- `data/opv_devices.csv`: 소자 표 하나로 모은 단일 접합 OPV 소자 기록입니다. 단일 셀이 아닌 기록과 모듈, 탠덤·서브셀, 실리콘 하이브리드, 페로브스카이트·할로겐화 납 하이브리드, 이론·계산·소자 시뮬레이션, 광다이오드, 쇼트키 소자, Voc가 2.0 V를 넘는 행, PCE 재계산 오차가 50%를 넘는 행은 뺐습니다. 모델링에 권하는 벤치마크 두 개는 따로 파일로 나누지 않고 `in_strict_performance_benchmark`, `in_strict_molecular_benchmark` 열로 표시했습니다.
+- `data/opv_devices.csv`에 도너와 억셉터, 개방 전압, 단락 전류 밀도, 충전율, 광전 변환 효율(PCE), 원문에 보고된 층 구조와 공정 조건이 있습니다. 아래 두 구분 열은 원본의 분류를 그대로 따릅니다.
 - `data/materials_reference.csv`: 물질 이름 4,548개와 SMILES, 다른 이름, 분류, 알려진 HOMO·LUMO 값을 담은 보조 표입니다.
 
 ### 등급 고르기
@@ -79,7 +77,7 @@ python docs/make_figures.py
 
 | 등급 | 조건 | 기록 수 | 필요한 것 |
 |---|---|---:|---|
-| 전체 | 조건 없음 | 38,849 | 위에 적은 제외 기준 |
+| 전체 | 조건 없음 | 38,849 | 원본 전체 표의 모든 행 |
 | 엄격 성능 벤치마크 | `in_strict_performance_benchmark == true` | 31,360 | DOI, 도너와 억셉터 이름, 소자 값 네 개, 물리 범위 검사 통과, 완전 중복 제거, PCE가 `voc * jsc * ff / 100`과 2% 이내로 일치 |
 | 엄격 분자 벤치마크 | `in_strict_molecular_benchmark == true` | 21,720 | 위 조건에 더해 도너와 억셉터의 SMILES |
 
@@ -179,11 +177,11 @@ max        1.97     44.32     88.52     21.83
 - **엄격 등급은 값이 서로 맞는지를 볼 뿐, 사실인지를 보증하지 않습니다.** 네 값이 서로 맞고 물리 범위 안에 있는지만 검사하므로, 논문에서 잘못 옮긴 값도 통과할 수 있습니다. 예를 들어 PBDB-T:ITIC에서 가장 높은 기록들은 Voc 1.54 V에 PCE 21.8%인데, 이 조합의 평균은 9.0%입니다. 극단적인 값은 인용된 논문에서 확인하세요.
 - **기록은 서로 독립이 아닙니다.** 논문 한 편에서 소자가 여러 개 나오는 일이 많으므로, 학습용과 시험용은 DOI 단위로 나누세요.
 - **공정 조건은 빈칸이 많습니다.** 위의 비율 그림을 참고하세요.
-- **행마다 어느 외부 자료에서 왔는지는 적혀 있지 않습니다.** [`THIRD_PARTY_ATTRIBUTION.md`](THIRD_PARTY_ATTRIBUTION.md)를 보세요.
+- 모든 소자 행은 Qiu의 원본에서 왔습니다. 원본 구축에 쓰인 외부 자료별 출처는 행마다 구분되어 있지 않습니다. [출처 안내](THIRD_PARTY_ATTRIBUTION.md)를 참고하세요.
 
 ## 코드 공개 범위
 
-논문 그림과 릴리스 검사에 쓴 코드는 논문의 Code Availability 문구에 따라 따로 보관해야 합니다. 데이터 등록 묶음에는 데이터, 검증 요약, 메타데이터, 출처 표기, 체크섬만 일부러 넣었습니다. 저장소에는 README 그림을 그리는 스크립트와 내려받기 파일을 만들고 갱신하는 스크립트가 더 있습니다.
+저장소에는 README 그림을 그리는 스크립트와 다운로드 파일을 만들고 갱신하는 스크립트가 있습니다.
 
 데이터 릴리스의 정확한 파일 목록과 체크섬은 `metadata/release_manifest.json`과 `metadata/SHA256SUMS.txt`에 있습니다. 이 README처럼 릴리스 뒤에 고친 문서는 고정한 체크섬과 다르지만, 데이터 파일은 일치합니다.
 
