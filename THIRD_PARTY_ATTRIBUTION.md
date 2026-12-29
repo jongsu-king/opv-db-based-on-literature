@@ -7,7 +7,7 @@ performance database* (v1.0.0) [Data set]. Zenodo.
 https://doi.org/10.5281/zenodo.20841543
 Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Version 1.1.0 preserves the 38,849 rows and 37 columns of Qiu’s
+This edition preserves the 38,849 rows and 37 columns of Qiu’s
 `opv_devices_full.csv` in their original order. It adds two boolean columns
 to `data/opv_devices.csv` that reproduce Qiu’s strict performance and
 strict molecular subsets. No other device records were added.

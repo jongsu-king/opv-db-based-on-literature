@@ -16,12 +16,12 @@
 
 ## 원본 OPV-DB와의 관계
 
-v1.1.0은 Qiu의 OPV-DB v1.0.0(CC BY 4.0)을 재구성한 파생본입니다. `data/opv_devices.csv`에는 원본 `opv_devices_full.csv`의 37개 열과 38,849행이 값과 순서 그대로 들어 있습니다. 여기에 원본의 두 부분집합에 속하는지를 나타내는 열을 추가했습니다.
+이 버전은 Qiu의 OPV-DB v1.0.0(CC BY 4.0)을 재구성한 파생본입니다. `data/opv_devices.csv`에는 원본 `opv_devices_full.csv`의 37개 열과 38,849행이 값과 순서 그대로 들어 있습니다. 여기에 원본의 두 부분집합에 속하는지를 나타내는 열을 추가했습니다.
 
 - `in_strict_performance_benchmark`가 `true`인 31,360행은 원본의 엄격 성능 벤치마크와 일치합니다.
 - `in_strict_molecular_benchmark`가 `true`인 21,720행은 원본의 엄격 분자 벤치마크와 일치합니다.
 
-**출처 정정(2026-12-28)**  기존 v1.1.0 압축 파일 안의 문서는 별도 수집분을 합쳐 수록 범위가 늘었다고 잘못 설명했습니다. 소자 기록과 수록 범위는 원본과 같습니다. 이번 정정으로 데이터 파일은 바뀌지 않았습니다.
+**v1.1.1 출처 정정(2026-12-29)**  기존 v1.1.0 압축 파일 안의 문서는 별도 수집분을 합쳐 수록 범위가 늘었다고 잘못 설명했습니다. 소자 기록과 수록 범위는 원본과 같습니다. v1.1.1은 문서만 바로잡은 버전이며 데이터와 검증 파일은 v1.1.0과 같습니다.
 
 이 버전과 Qiu의 원본을 함께 인용해 주세요. 자세한 출처는 [THIRD_PARTY_ATTRIBUTION.md](THIRD_PARTY_ATTRIBUTION.md)에 있습니다.
 
@@ -31,7 +31,7 @@ v1.1.0은 Qiu의 OPV-DB v1.0.0(CC BY 4.0)을 재구성한 파생본입니다. `d
 
 | 파일 | 크기 | 내용 |
 |---|---:|---|
-| `opv-db-<version>-csv.zip` | 3.6 MB | 이 묶음 그대로: `data/`, `validation/`, `metadata/`(고정한 체크섬 포함), README, 데이터 사전, 라이선스와 인용 파일 |
+| `opv-db-<version>-csv.zip` | 3.6 MB | 이 묶음 그대로: `data/`, `validation/`, `metadata/`(체크섬 포함), README, 데이터 사전, 라이선스와 인용 파일 |
 | `opv-db-<version>-sqlite.zip` | 4.9 MB | 같은 표를 SQLite 데이터베이스 하나에 담은 것(`opv_devices`, `materials_reference`, 검증 표, `release_info`)과 문서 |
 
 CSV 묶음의 데이터와 검증 파일은 릴리스 태그의 파일과 바이트 단위로 일치합니다. SQLite 묶음은 같은 표를 데이터베이스 형식으로 제공합니다.
@@ -183,7 +183,7 @@ max        1.97     44.32     88.52     21.83
 
 저장소에는 README 그림을 그리는 스크립트와 다운로드 파일을 만들고 갱신하는 스크립트가 있습니다.
 
-데이터 릴리스의 정확한 파일 목록과 체크섬은 `metadata/release_manifest.json`과 `metadata/SHA256SUMS.txt`에 있습니다. 이 README처럼 릴리스 뒤에 고친 문서는 고정한 체크섬과 다르지만, 데이터 파일은 일치합니다.
+데이터 릴리스의 정확한 파일 목록과 체크섬은 `metadata/release_manifest.json`과 `metadata/SHA256SUMS.txt`에 있습니다. 릴리스 뒤에 고친 문서는 적힌 체크섬과 다를 수 있지만, 데이터 파일은 일치합니다.
 
 ## 인용과 라이선스
 

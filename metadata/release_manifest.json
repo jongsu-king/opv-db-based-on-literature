@@ -1,6 +1,6 @@
 {
-  "package": "opvdb_scidata_release_v1_20260811",
-  "purpose": "Scientific Data review and Zenodo release package",
+  "package": "opv-db-single-table-edition-v1.1.1",
+  "purpose": "Zenodo release package",
   "file_count": 13,
   "payload_file_count": 11,
   "manifest_file": "metadata/release_manifest.json",
@@ -8,13 +8,13 @@
   "files": [
     {
       "path": "CITATION.cff",
-      "size": 1600,
-      "sha256": "71807eeb78f798dba261908e55c5ef4687838bddd97b98715244f78dad978b92"
+      "size": 2415,
+      "sha256": "88dc4360e8ee7efc1ba01007f7b31074e73f32a784441bb9c943247bb17a5bf5"
     },
     {
       "path": "DATA_DICTIONARY.md",
-      "size": 5306,
-      "sha256": "ccf700cb7edcffa1e12b58abd389bd63f2ca1cef32b7b6c3718fa0fcfc72fa0e"
+      "size": 5328,
+      "sha256": "a4ac6b233c02ddf83e60b2900137123c738c04a4c82f28339760ad113574aabf"
     },
     {
       "path": "LICENSE",
@@ -23,13 +23,13 @@
     },
     {
       "path": "README.md",
-      "size": 3652,
-      "sha256": "5687235ea3efbf4aba5cf3ab9d0b04740be7e43eaf0eba33550d5fbebcbc0c7d"
+      "size": 11954,
+      "sha256": "75c7c846994b6e2af73ec540de8a13c00d26e3c7fd5248b7c455da498373e3bd"
     },
     {
       "path": "THIRD_PARTY_ATTRIBUTION.md",
-      "size": 1264,
-      "sha256": "8b1b62fd4759c0312b38e8f2799ce9947ce85fa07fef3acea79bdd2de108e9ad"
+      "size": 1254,
+      "sha256": "1642d0fa2f41c80b73708f6acf8a31297a99a811266e7615a4ef62e492c6eaae"
     },
     {
       "path": "data/materials_reference.csv",
@@ -44,7 +44,7 @@
     {
       "path": "metadata/SHA256SUMS.txt",
       "size": 1022,
-      "sha256": "4926f42aea2304e54f0a0a4bfdbb047de5faa8e2851e61baec7f623b8f55eeb6"
+      "sha256": "af67f489723a6bcae1344ed260627aab10c5bb9bed96477eeb29bab865084a29"
     },
     {
       "path": "validation/opv_pce_consistency_records.csv",
@@ -227,5 +227,11 @@
         "recovered_by": "in_strict_molecular_benchmark == true"
       }
     ]
+  },
+  "documentation_correction": {
+    "version": "1.1.1",
+    "date": "2026-12-29",
+    "change": "Corrected the documentation and citation metadata, which had described a separately collected set of device records as part of v1.1.0. All device records come from OPV-DB v1.0.0 by Jiangjie Qiu (10.5281/zenodo.20841543).",
+    "data_and_validation_files": "unchanged from v1.1.0"
   }
 }

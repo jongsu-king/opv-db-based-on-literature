@@ -1,7 +1,6 @@
 # OPV-DB Data Dictionary
 
-This dictionary describes the files included in the Scientific Data release
-package.
+This dictionary describes the files included in the OPV-DB single-table edition.
 
 ## Data Files
 
@@ -13,8 +12,8 @@ package.
   Voc >2.0 V and PCE-recomputation error >50% rows. The two strict benchmark
   layers are nested subsets of this table with identical field values and are
   marked by the `in_strict_performance_benchmark` and
-  `in_strict_molecular_benchmark` columns; earlier releases shipped them as the
-  separate files `opv_devices_full.csv`,
+  `in_strict_molecular_benchmark` columns; the original OPV-DB v1.0.0 by
+  Jiangjie Qiu provides them as the separate files `opv_devices_full.csv`,
   `opv_devices_strict_performance_benchmark.csv`, and
   `opv_devices_strict_molecular_benchmark.csv`.
 - `data/materials_reference.csv`: supporting material-reference table used for

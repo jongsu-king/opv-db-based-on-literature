@@ -16,12 +16,12 @@ This edition puts all 38,849 organic photovoltaic device records from Jiangjie Q
 
 ## Relationship to the original OPV-DB
 
-Version 1.1.0 is a derivative of Qiu’s OPV-DB v1.0.0 (CC BY 4.0). The first 37 columns of `data/opv_devices.csv` preserve every value and the row order of the original `opv_devices_full.csv`. Two additional columns encode membership in the original subsets.
+This edition is a derivative of Qiu’s OPV-DB v1.0.0 (CC BY 4.0). The first 37 columns of `data/opv_devices.csv` preserve every value and the row order of the original `opv_devices_full.csv`. Two additional columns encode membership in the original subsets.
 
 - Filtering on `in_strict_performance_benchmark == true` reproduces all 31,360 rows of the original strict performance benchmark in order.
 - Filtering on `in_strict_molecular_benchmark == true` reproduces all 21,720 rows of the original strict molecular benchmark in order.
 
-**Correction (2026-12-28).** The documentation in the archived v1.1.0 files incorrectly described an independent collection as part of this release. The device records and coverage are identical to Qiu’s original release. This correction leaves the data files unchanged.
+**Correction in v1.1.1 (2026-12-29).** The documentation in the archived v1.1.0 files incorrectly described an independent collection as part of that release. The device records and coverage are identical to Qiu’s original release. Version 1.1.1 corrects the documentation and leaves the data and validation files unchanged.
 
 Please cite both this edition and Qiu’s original dataset. See [THIRD_PARTY_ATTRIBUTION.md](THIRD_PARTY_ATTRIBUTION.md) for details.
 
@@ -31,7 +31,7 @@ The [latest release](https://github.com/jongsu-king/opv-db-based-on-literature/r
 
 | File | Size | Contents |
 |---|---:|---|
-| `opv-db-<version>-csv.zip` | 3.6 MB | This package: `data/`, `validation/`, `metadata/` (with the frozen checksums), README, data dictionary, licence and citation files |
+| `opv-db-<version>-csv.zip` | 3.6 MB | This package: `data/`, `validation/`, `metadata/` (with the checksums), README, data dictionary, licence and citation files |
 | `opv-db-<version>-sqlite.zip` | 4.9 MB | The same tables in one SQLite database (`opv_devices`, `materials_reference`, the validation tables and `release_info`), with the documentation |
 
 The data and validation files in the CSV archive match the release tag byte for byte. The SQLite archive provides the same tables in database form.
@@ -183,7 +183,7 @@ In `opv_quality_tier_summary.csv`, `all_four_metrics_records` is the raw count o
 
 The repository includes scripts to draw the README figures and to build and update the downloads.
 
-See `metadata/release_manifest.json` and `metadata/SHA256SUMS.txt` for the exact file list and checksums of the data release. Documentation edited after the release, such as this README, no longer matches its frozen checksum; the data files do.
+See `metadata/release_manifest.json` and `metadata/SHA256SUMS.txt` for the exact file list and checksums of the data release. Documentation edited after a release may no longer match its listed checksum; the data files do.
 
 ## Citation and license
 
